@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.10">
+  <model name="sadong_seabed_collision">
+    <static>true</static>
+    <pose>0 0 -139.747789 0 0 0</pose>
+    <link name="seabed_link">
+      <visual name="seabed_visual">
+        <geometry>
+          <mesh>
+            <uri>model://sadong_seabed_collision/meshes/sadong_seabed_clean.obj</uri>
+            <scale>3460 3460 3460</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.40 0.64 0.72 1</ambient>
+          <diffuse>0.50 0.78 0.88 1</diffuse>
+          <specular>0.02 0.02 0.02 1</specular>
+        </material>
+        <cast_shadows>false</cast_shadows>
+      </visual>
+      <!-- EXPERIMENTAL: static trimesh collision, not validated against source GeoTIFF -->
+      <collision name="seabed_collision">
+        <geometry><mesh>
+          <uri>model://sadong_seabed_collision/meshes/sadong_seabed_clean.obj</uri>
+          <scale>3460 3460 3460</scale>
+        </mesh></geometry>
+      </collision>
+    </link>
+  </model>
+</sdf>

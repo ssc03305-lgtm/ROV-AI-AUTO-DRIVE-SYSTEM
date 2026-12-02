@@ -1,0 +1,21 @@
+name: Static source checks
+on: [push, pull_request]
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python scripts
+        run: python -m compileall -q .
+      - name: Parse Gazebo SDF XML and model definitions
+        run: |
+          python - <<'PYCI'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for p in list(Path('worlds').glob('*.sdf')) + list(Path('models').rglob('*.sdf')):
+              ET.parse(p)
+              print('OK:',p)
+          PYCI

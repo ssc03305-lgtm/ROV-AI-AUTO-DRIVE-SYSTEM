@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local Gazebo / Qt logs & runtime state
+*.log
+*.log.*
+*.tmp
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.db-journal
+
+# Experiment outputs, retain the folder READMEs
+logs/*
+!logs/README.txt
+reports/*
+!reports/README.txt
+
+# Compressed copies, not source files
+*.zip
+*.7z
+*.rar
+
+# Secrets / machine-specific settings
+secrets.json
+credentials.json
+local_settings.json
+*.pem
+*.p12
+*.key
+
+# local analysis cache
+results/
+output/

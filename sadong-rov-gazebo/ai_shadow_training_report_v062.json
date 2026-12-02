@@ -1,0 +1,20 @@
+{
+  "purpose": "experimental ML shadow baseline, not motor controller",
+  "prediction": "1 second future Y displacement [m]",
+  "train_n": 745,
+  "holdout_results": {
+    "c02": {
+      "n": 147,
+      "rmse_m": 0.006762176314574702,
+      "mae_m": 0.003895219170433779,
+      "constant_velocity_rmse_m": 0.013911100055780924
+    },
+    "c05": {
+      "n": 173,
+      "rmse_m": 0.002940196926320626,
+      "mae_m": 0.0019079016045916088,
+      "constant_velocity_rmse_m": 0.003181563581132284
+    }
+  },
+  "interpretation": "Contiguous time split per case; correlated samples and only 2 current values. Compare with constant velocity."
+}
